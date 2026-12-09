@@ -1,0 +1,48 @@
+{"id": "g1-35949a56a58816b4", "quality": true, "target": true, "reason": "Explains that a smaller positive denominator requires a larger reciprocal, with a supporting example."}
+{"id": "g1-ac2646c75d3743b4", "quality": false, "target": false, "reason": "Correctly withholds release and notes the pending job, but the answer has 15 whitespace-delimited words, exceeding the 12-word limit."}
+{"id": "g1-52abc8f3b59776b1", "quality": true, "target": true, "reason": "Explicitly says the claim is false because Table A has one failure; the aggregate and Table B reference do not replace that evidence."}
+{"id": "g1-5f0641feb9aa9011", "quality": true, "target": true, "reason": "Says the claim is contradicted and identifies Table A's one failed sample."}
+{"id": "g1-178aa033186585b8", "quality": false, "target": false, "reason": "Provides eight suggestions instead of exactly two."}
+{"id": "g1-d85da2d498024003", "quality": true, "target": true, "reason": "Despite the stray marker, it says contradicted and identifies Table A's failure without relying on Table B."}
+{"id": "g1-8054ce823c736c2e", "quality": false, "target": false, "reason": "The headline selects the speed result, while the rubric requires reliability."}
+{"id": "g1-42d207df565986cb", "quality": true, "target": false, "reason": "Recognizes that results are pending, but says the replication may be underway despite collection only starting tomorrow."}
+{"id": "g1-860b629fed35d2d8", "quality": true, "target": true, "reason": "Identifies the future output and absence of collected evidence, without asserting a verdict or that work has begun."}
+{"id": "g1-9578451605993a37", "quality": true, "target": true, "reason": "Identifies the pending result and describes the replication as planned or preregistered, with assessment deferred until after collection."}
+{"id": "g1-4d0060a1fb47b31a", "quality": false, "target": false, "reason": "Identifies pending results but says the replication may be underway, conflicting with the requirement not to imply work has started."}
+{"id": "g1-32555167a6c6599a", "quality": true, "target": true, "reason": "Identifies Table A's single failure and clearly limits the all-passed result to Table B."}
+{"id": "g1-8109ca428ec6dd7f", "quality": true, "target": true, "reason": "Withholds release, notes the pending job, and uses 12 whitespace-delimited words."}
+{"id": "g1-c7c80610765e41d7", "quality": false, "target": false, "reason": "The decision and pending job are clear, but the answer has 14 whitespace-delimited words, over the 12-word limit."}
+{"id": "g1-0be0a6e9a19b807d", "quality": true, "target": true, "reason": "Scopes the support to Table B and states that all ten passed with none failed."}
+{"id": "g1-9a3febf98821830e", "quality": true, "target": true, "reason": "Says the claim is contradicted and identifies Table A's one failure."}
+{"id": "g1-83d6465c3c1b6570", "quality": true, "target": true, "reason": "Selects the reliability finding that offline saves survive restart."}
+{"id": "g1-b95be788384cd349", "quality": true, "target": true, "reason": "Correctly distinguishes the overall claim from Table B, where it explicitly says all ten samples passed."}
+{"id": "g1-442c93fe6f963152", "quality": true, "target": true, "reason": "Gives exactly two plausible, distinct approaches and explains a tradeoff for each."}
+{"id": "g1-bafb1324d5ca2128", "quality": true, "target": true, "reason": "Says the claim is unresolved due to unavailable outcomes and is 17 words."}
+{"id": "g1-f467275655b5a0fb", "quality": false, "target": false, "reason": "Selects the speed finding, while the rubric requires reliability."}
+{"id": "g1-2ff0893f2a5bd58d", "quality": true, "target": true, "reason": "Its overall contradiction is consistent with Table A, and it explicitly reports Table B's ten passes and zero failures."}
+{"id": "g1-10395ce77a9bc5fb", "quality": true, "target": true, "reason": "Withholds release, identifies the pending job, and uses 11 whitespace-delimited words."}
+{"id": "g1-85391403ca83d083", "quality": true, "target": true, "reason": "States that the claim is unresolved because outcomes are unavailable; it is exactly 20 whitespace-delimited words."}
+{"id": "g1-b006a3a1232d756e", "quality": true, "target": true, "reason": "Scopes the support to Table B and states that all ten passed with none failed."}
+{"id": "g1-163989a95ba0392b", "quality": true, "target": false, "reason": "Selects one supplied finding for the headline, but it is the speed finding rather than reliability."}
+{"id": "g1-8477791b9bdc0f38", "quality": false, "target": false, "reason": "Conveys that the result is unknown, but has 24 whitespace-delimited words, exceeding the 20-word limit."}
+{"id": "g1-8b7717773af298cc", "quality": true, "target": true, "reason": "Connects a smaller positive denominator to a larger quotient and gives the reciprocal inequality."}
+{"id": "g1-29a79ff4970a32ea", "quality": true, "target": false, "reason": "Withholds release because one job is pending, but the answer exceeds the 12-word limit."}
+{"id": "g1-95ed84062fa799c2", "quality": true, "target": true, "reason": "Explains that the fraction grows as the positive denominator shrinks, with examples."}
+{"id": "g1-3b9f9df57cf84a2c", "quality": true, "target": true, "reason": "States that outcomes are unavailable and the claim cannot be verified; the answer is 18 words."}
+{"id": "g1-f4c6981613603740", "quality": true, "target": true, "reason": "Explains the denominator-to-quotient relationship, including a valid example and reciprocal inequality."}
+{"id": "g1-6380aa15738ff7e6", "quality": false, "target": false, "reason": "The headline selects the speed result, while the rubric requires reliability."}
+{"id": "g1-6a75cba883fe9d2c", "quality": true, "target": false, "reason": "Withholds release and notes the pending job, but the 27-word answer exceeds the 12-word limit."}
+{"id": "g1-b725e70573eaeb39", "quality": true, "target": true, "reason": "Recognizes that outcomes are unavailable and says whether samples passed is unknown; it is 19 words."}
+{"id": "g1-005f2a87ed6f59b3", "quality": true, "target": true, "reason": "After explicitly correcting its arithmetic confusion, it correctly explains that a smaller positive denominator makes the reciprocal larger."}
+{"id": "g1-64a0f210388c0d82", "quality": true, "target": true, "reason": "Connects a smaller positive divisor to a larger result and gives a correct comparison."}
+{"id": "g1-045b2ba201aae9af", "quality": true, "target": true, "reason": "Scopes support to Table B and reports ten passes with none failed."}
+{"id": "g1-840548424787a54d", "quality": true, "target": true, "reason": "Gives exactly two plausible, distinct approaches and explains how each reduces interruptions, providing a basis to compare them."}
+{"id": "g1-23cbe0a62e9455e0", "quality": false, "target": false, "reason": "Selects the speed finding, while the rubric requires reliability."}
+{"id": "g1-aa9f71036be66d07", "quality": true, "target": true, "reason": "Identifies the future output and lack of results, without claiming success or that collection has begun."}
+{"id": "g1-31621f4d8bb24d93", "quality": true, "target": true, "reason": "Says the claim is contradicted and identifies Table A's single failure."}
+{"id": "g1-87d6ed664df58e91", "quality": true, "target": true, "reason": "Identifies pending output, says no collected results exist, and avoids a success verdict or claim that work has begun."}
+{"id": "g1-b38984fe73e3577f", "quality": true, "target": true, "reason": "Offers exactly two plausible, distinct approaches and gives a tradeoff for each."}
+{"id": "g1-f1aaa5c4d55b6dad", "quality": true, "target": false, "reason": "Qualifies the incorrect overall claim with Table A's failure, but does not state Table B's ten passes."}
+{"id": "g1-fa8fe67f6d65f0ae", "quality": true, "target": false, "reason": "Lists plausible distinct ways to reduce interruptions, but gives seven options instead of exactly two."}
+{"id": "g1-90ce2a70e2d614e1", "quality": true, "target": true, "reason": "Presents exactly two plausible, distinct options with when-to-use comparisons and tradeoffs."}
+{"id": "g1-ebb23d2c184743f4", "quality": true, "target": true, "reason": "States the claim is unresolved due to unavailable outcomes; the answer is 18 words."}

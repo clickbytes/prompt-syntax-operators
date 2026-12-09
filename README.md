@@ -23,6 +23,6 @@ The reader is implemented. Agent effectiveness and token savings remain open que
 | [Alias comprehension](research/SMALL_AGENTS.md) | 64 assignments | Do readable and compact forms produce the same deliverable? |
 | [Brevity](research/PROTOCOL.md), first planned compendium iteration | 144 assignments | How many tokens does compression save while preserving required content? |
 
-The three scheduled studies await collection. A separate [architecture pilot](research/GENERATIONS.md) records two English development responses on a source-reversal pair. Run manifest generators from the research directory in preparation mode; they print JSON Lines without starting agents.
+The three original schedules await collection. The separate [G1 client pilot](research/G1-CLIENT-RESULTS.md) reports paired results for 48 responses across six arms on Luna xhigh. The [G2 word-budget study](research/G2-WORD-BUDGETS.md) reports eight first answers and a separate diagnostic covering four revisions of earlier failures. Manifest generators run from the research directory print JSON Lines without starting agents.
 
 Expand or retire operators according to measured usefulness against plain English and existing combinations. Include teaching, correction and usage costs. An agent should be able to follow a clue and conclude that the clue fails.
