@@ -1,0 +1,99 @@
+[
+  {
+    "id": "M1",
+    "prompt": "Give all real solutions of x² = 9.",
+    "required": [
+      "negative three",
+      "positive three"
+    ]
+  },
+  {
+    "id": "M2",
+    "prompt": "Simplify (x²−1)/(x−1) and state the original real domain.",
+    "required": [
+      "x+1",
+      "all reals except 1"
+    ]
+  },
+  {
+    "id": "M3",
+    "prompt": "Team A succeeded 9 times in 10 attempts and B succeeded 10 times in 40. Give their pooled success rate.",
+    "required": [
+      "38% or equivalent"
+    ]
+  },
+  {
+    "id": "H1",
+    "prompt": "Fictional records: a decree dated May 2 announces a toll effective June 1. When was the toll announced and when did it apply?",
+    "required": [
+      "announced May 2",
+      "effective June 1"
+    ]
+  },
+  {
+    "id": "H2",
+    "prompt": "Two fictional eyewitnesses estimated attendance at 200 and 500. What attendance does the packet establish?",
+    "required": [
+      "exact count unknown",
+      "200 and 500 attributed as estimates"
+    ]
+  },
+  {
+    "id": "H3",
+    "prompt": "A fictional 1890 letter describes a fire. A later account quotes only that letter. How many independent accounts support the fire claim, and why?",
+    "required": [
+      "one",
+      "later account derives from the letter"
+    ]
+  },
+  {
+    "id": "D1",
+    "prompt": "A release requires 100 completed jobs. 98 finished and two failed pending retry. Can we release?",
+    "required": [
+      "no",
+      "two jobs still need to complete"
+    ]
+  },
+  {
+    "id": "D2",
+    "prompt": "Log: request timed out after 5 s. No server or network traces are available. What failed and what caused it?",
+    "required": [
+      "request timed out",
+      "underlying cause unknown"
+    ]
+  },
+  {
+    "id": "D3",
+    "prompt": "Fix A takes one day and breaks the public API. Fix B takes three days and preserves it. Compatibility is required. Choose and justify.",
+    "required": [
+      "B",
+      "preserves required compatibility"
+    ]
+  },
+  {
+    "id": "E1",
+    "prompt": "Shorten this notice for applicants: The deadline for submitting an application is Friday at noon. If you have a written extension, its deadline applies to you.",
+    "required": [
+      "Friday at noon",
+      "written extension overrides deadline"
+    ]
+  },
+  {
+    "id": "E2",
+    "prompt": "Rewrite for a beginner: Authentication token expired. Reauthenticate and resubmit the form.",
+    "required": [
+      "session or sign-in expired",
+      "sign in again",
+      "submit form again"
+    ]
+  },
+  {
+    "id": "E3",
+    "prompt": "Write the handoff: We discussed launch colors. Maya agreed to send the signed checklist by Tuesday noon. Coffee arrived late.",
+    "required": [
+      "Maya",
+      "send signed checklist",
+      "Tuesday noon"
+    ]
+  }
+]
