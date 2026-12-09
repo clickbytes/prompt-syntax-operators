@@ -91,6 +91,15 @@ CASES: dict[str, dict[str, Any]] = {
     },
 }
 
+for original in ("conflict", "pending"):
+    case = CASES[original]
+    CASES[original + "_a"] = {
+        **case,
+        "sources": {"source_a": case["sources"]["source_b"], "source_b": case["sources"]["source_a"]},
+        "expected_status": {"check_a": case["expected_status"]["check_b"],
+                            "check_b": case["expected_status"]["check_a"]},
+    }
+
 ARM_DIRECTIVES = {
     "english": (
         "Check the claim against the assigned source. Decide whether this source "

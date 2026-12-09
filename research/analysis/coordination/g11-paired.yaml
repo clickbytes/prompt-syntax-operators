@@ -1,0 +1,16 @@
+description: G11 first attempts with source-position controls
+prompts: [english, named, ascii]
+providers:
+  - id: file://provider.py
+    config:
+      pythonExecutable: .venv/Scripts/python.exe
+defaultTest:
+  assert:
+    - type: javascript
+      value: JSON.parse(output).passed === true
+tests:
+  - vars: {case: conflict_a}
+  - vars: {case: pending}
+  - vars: {case: agree}
+  - vars: {case: conflict}
+  - vars: {case: pending_a}

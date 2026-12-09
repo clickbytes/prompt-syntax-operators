@@ -18,6 +18,8 @@ The three spellings are experimental. The coordinator receives the source worker
 
 For one live handoff use `.venv\Scripts\python.exe runner.py --live --arm english --case conflict`. Each source worker receives only its assigned report. The live coordinator receives the claim and their returned findings. This fixture design tests handoffs with source isolation enforced by the host. A source-selection experiment with distractors would require a different packet.
 
+For the first live comparison, use `npm run eval -- -c g11-paired.yaml`. The expanded manifest pairs conflict and pending with the same reports swapped between workers. It has 15 plans (45 participant calls with the Luna backend). Use one first attempt per cell, exclude earlier smoke runs, and count a plan as successful only if both workers supply the correct source, verdict and facts and the coordinator supplies the correct route and decision. Report each case and spelling separately. Compare the agreement case with the two versions of each change while holding the other source fixed. These contrasts test sensitivity to each source on this packet.
+
 ## G12 candidate plans
 
 Run `.venv\Scripts\python.exe runner.py --plan reference-plan.json` to validate a dependency map offline. For a live planner smoke test, `--generate-plan` requests a map from Luna and checks it before starting the fixture workers. Adding `--live` also sends the accepted plan's worker and coordinator requests to Luna. The checker currently scores the two-check join with fixed task IDs.
