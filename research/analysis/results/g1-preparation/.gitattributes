@@ -1,0 +1,3 @@
+# The frozen manifest authenticates the exact bytes of these files.
+*.json -text
+*.jsonl -text

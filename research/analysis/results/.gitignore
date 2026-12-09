@@ -1,0 +1,2 @@
+# Client event streams can include host tool output. Keep raw captures local.
+/client-*/

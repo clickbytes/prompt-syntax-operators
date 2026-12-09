@@ -16,6 +16,15 @@ How a reader reproduces each number. Every calculation the records or the manusc
 One table row per calculation, with these columns: the claim, the script, its inputs, the command, and what a run verifies.
 
 
+| Study | Script | Input | Command from research | Output |
+| --- | --- | --- | --- | --- |
+| G1 architecture pilot | generation.py | data/generation-items.json | `python analysis/generation.py` | Deterministic assignments with separate system and user content |
+| G1 preparation snapshot | freeze_generation.py | G1 assignments and scoring keys | `python analysis/freeze_generation.py analysis/results/g1-preparation` | Exact role-tagged messages, private coordinator key, frozen items and byte hashes |
+
+The exporter requires a new output directory. Send only the two objects in a request's messages array to its participant. Keep the keys and the copy of the input items with the coordinator.
+
+Run `python analysis/check_snapshot.py analysis/results/g1-preparation` to independently verify hashes, run IDs, grid coverage, exact user payloads, roles and the correspondence between assignments and keys.
+
 ## Simulations
 
 A simulation lives in `simulations/<model>/` with a README that states the question it answers, its parameters, the command and the check. Report what the model shows and how sensitive that is to its parameters separately from empirical support: a simulation changes the status of no observation.

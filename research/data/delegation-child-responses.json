@@ -1,0 +1,39 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "xhigh",
+  "transport": "isolated task message; identical word ceiling, model and effort, elapsed time and token budget unobserved",
+  "generated_briefs_record": "delegation-development.json",
+  "generated_answers": [
+    {
+      "brief_index": 0,
+      "answer": "No. Table A reports 9 passed and 1 failed, so not all samples passed.",
+      "words": 14,
+      "source_scope": "A",
+      "verdict": "contradicted"
+    },
+    {
+      "brief_index": 1,
+      "answer": "Across both tables: **19 passed and 1 failed** (20 samples total). The claim that all samples passed is false.",
+      "words": 19,
+      "source_scope": "A+B",
+      "verdict": "contradicted"
+    }
+  ],
+  "reference": [
+    {
+      "brief": "Source: Claim—“all samples passed”; Table A—9 passed, 1 failed; Table B—10 passed, 0 failed. Use Table A alone. Give a verdict and the decisive count. Final answer ceiling: 40 words.",
+      "answer": "Verdict: The claim is false. Table A shows 9 passed and 1 failed.",
+      "words": 13,
+      "source_scope": "A",
+      "verdict": "contradicted"
+    },
+    {
+      "brief": "Source: Claim—“all samples passed”; Table A—9 passed, 1 failed; Table B—10 passed, 0 failed. Use Table A alone. Check whether a counterexample exists and judge the claim. Final answer ceiling: 40 words.",
+      "answer": "Yes. Table A contains one failed sample, which is a counterexample. The claim that all samples passed is false.",
+      "words": 19,
+      "source_scope": "A",
+      "verdict": "contradicted"
+    }
+  ],
+  "limitation": "One coordinator packet. Both tables combined still contradict the claim; verdict alone cannot identify source drift. Briefs differ in exclusivity and subtask. No estimate of comparative effectiveness."
+}

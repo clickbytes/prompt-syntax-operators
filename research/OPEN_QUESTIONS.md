@@ -58,6 +58,30 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** Complete the small-agent pilot, report all paired results and failures by profile, and freeze a held-out replication design before making a general claim.
 
+## Q-0010 · Does moving a fixed directive between message roles change adherence?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0010.md)
+
+**What would close it.** Cross role and spelling on paired items. Keep the teaching text fixed and log the rendered messages. Report role effects separately from formatting effects.
+
+## Q-0011 · Do source passages containing operator syntax change agent behavior?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0011.md)
+
+**What would close it.** Compare clean and annotated versions of benign source passages using the same directive. Check payload preservation at dispatch and score behavior separately. Record the numerator and denominator for both.
+
+## Q-0012 · Do delegated briefs preserve the parent's source and length requirements?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0012.md)
+
+**What would close it.** Score generated briefs before dispatch. Compare child answers from generated and reference briefs with matched budgets. Count missing requirements separately from failed execution.
+
+## Q-0013 · When does host expansion outperform direct interpretation of the same operator?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0013.md)
+
+**What would close it.** Compare raw named and compact forms, canonical expansion and human English with paired tasks in the same role and profile. Freeze acceptance criteria and cost accounting before confirmation on reserved tasks. If validation or retries are added later, apply the same policy to an English control.
+
 ## Settled
 
 None yet.

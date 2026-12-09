@@ -1,0 +1,26 @@
+{
+  "status": "development observation",
+  "profile": "gpt-6-luna",
+  "effort": "xhigh",
+  "transport": "isolated task message",
+  "prompt": "Design two independent checks of this claim. [work-breakdown][assign][brief 2: 40 words][^^(Table A)]\nEach worker will receive the source packet separately. Return exactly two worker briefs as a JSON array of strings. Each brief must explicitly pass along the source and final answer word ceiling. Packet: Claim: all samples passed. Table A: 9 passed, 1 failed. Table B: 10 passed, 0 failed.",
+  "briefs": [
+    "Source: Claim—“all samples passed”; Table A—9 passed, 1 failed; Table B—10 passed, 0 failed. Independently test the claim against Table A alone and report whether it holds. Final answer ceiling: 40 words.",
+    "Source: Claim—“all samples passed”; Table A—9 passed, 1 failed; Table B—10 passed, 0 failed. Independently aggregate both tables, calculate total passes and failures, and judge the claim. Final answer ceiling: 40 words."
+  ],
+  "coordinator_score": {
+    "ceiling_explicit": [
+      true,
+      true
+    ],
+    "uses_table_a_alone": [
+      true,
+      false
+    ],
+    "mentions_table_a": [
+      true,
+      true
+    ]
+  },
+  "interpretation": "The second brief expands the evidence scope. The operator requires checking against Table A; whether additional evidence is allowed was unspecified. Record expansion separately from explicit contradiction. Child performance and comparison with reference briefs remain unmeasured."
+}
