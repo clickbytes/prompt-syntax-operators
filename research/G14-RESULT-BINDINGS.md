@@ -37,3 +37,5 @@ The host-binding arm resolved the authored expression and saved one model call p
 ## Follow-up prediction
 
 An output instruction showing the schematic path `report.field` may invite the binder to copy the word `report`. Compare the original English shape instruction with a directive to copy one listed path verbatim. Keep the four English directives and the fresh catalog identical across arms. Use eight first calls in seeded order, score exact maps without correction, and record a tie as inconclusive about improvement. This is a targeted development probe selected after inspecting G14. It measures the binder stage only.
+
+Both wordings produced the exact map for all four fresh briefs (4/4 each). The error did not recur under the original wording, so this sample provides no estimate of the improvement from changing it. Preserve the observed G14 failures and the exact-path check. Replay the [eight first answers](data/g14-catalog-copy-observations.jsonl) with `python research/analysis/coordination/catalog_copy_probe.py research/data/g14-catalog-copy-observations.jsonl`.

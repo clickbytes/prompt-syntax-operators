@@ -1,5 +1,7 @@
 # Coordination experiments
 
+For the completed series, run `python replay_series.py` from this directory. It uses the checked-in portable records and the Python standard library. See [the coordination graph and decisions](../../COORDINATION.md) for study scope and interpretation. The setup below is needed for the Promptfoo and LangGraph examples.
+
 Run these commands from `research/analysis/coordination`. The workspace uses the existing Codex client for Luna and installs the optional evaluation tools locally. To recreate the tested Windows environment with Python 3.14 and Node 24, run:
 
 ```powershell

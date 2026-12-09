@@ -32,3 +32,5 @@ The [architecture status](research/ARCHITECTURE-STATUS.md) links each branch to 
 Expand or retire operators according to measured usefulness against plain English and existing combinations. Include teaching, correction and usage costs. An agent should be able to follow a clue and conclude that the clue fails.
 
 The [G6–G10 diagnostics](research/SECOND-CYCLE.md) compare English with taught ASCII on source selection, scoped references, ranked lists and eligibility.
+
+The [G11–G14 coordination studies](research/COORDINATION.md) test source handoffs, dependency planning, conditional delegation and bindings between result fields. Each study includes first-attempt records and an offline replay.

@@ -105,6 +105,181 @@ def _json_lines(path: Path) -> list[dict[str, Any]]:
     return rows
 
 
+def _replay_closure(nodes: set[str], edges: set[tuple[str, str]]) -> set[tuple[str, str]]:
+    """Independent reachability implementation used only by portable replay."""
+    closure: set[tuple[str, str]] = set()
+    for start in nodes:
+        frontier = [end for source, end in edges if source == start]
+        visited: set[str] = set()
+        while frontier:
+            current = frontier.pop()
+            if current in visited:
+                continue
+            visited.add(current)
+            closure.add((start, current))
+            frontier.extend(end for source, end in edges if source == current)
+    return closure
+
+
+def _replay_score(answer: str | None, key: dict[str, Any]) -> dict[str, Any]:
+    """Recompute a stored answer without calling the trial's primary scorer."""
+    errors: list[str] = []
+    try:
+        parsed = json.loads(answer or "")
+    except json.JSONDecodeError as exc:
+        parsed = None
+        errors.append(f"invalid JSON: {exc.msg}")
+    if not isinstance(parsed, dict):
+        parsed = {}
+        errors.append("answer is not a JSON object")
+    if set(parsed) != {"nodes", "dependencies"}:
+        errors.append("answer must contain exactly nodes and dependencies")
+
+    expected_nodes = set(key.get("expected_nodes", []))
+    supplied = parsed.get("nodes")
+    if not isinstance(supplied, list) or any(not isinstance(node, str) for node in supplied):
+        supplied = []
+        errors.append("nodes must be an array of strings")
+    unique_supplied = set(supplied)
+    missing_nodes = sorted(expected_nodes - unique_supplied)
+    extra_nodes = sorted(unique_supplied - expected_nodes)
+    duplicate_nodes = sorted(node for node in unique_supplied if supplied.count(node) > 1)
+
+    raw_edges = parsed.get("dependencies")
+    if not isinstance(raw_edges, list):
+        errors.append("dependencies must be an array, even when empty")
+        raw_edges = []
+    edges: set[tuple[str, str]] = set()
+    for value in raw_edges:
+        if not isinstance(value, list) or len(value) != 2 or any(not isinstance(part, str) for part in value):
+            errors.append(f"malformed dependency pair: {value!r}")
+            continue
+        edges.add((value[0], value[1]))
+    unknown_edges = sorted(edge for edge in edges if edge[0] not in expected_nodes or edge[1] not in expected_nodes)
+    self_edges = sorted(edge for edge in edges if edge[0] == edge[1])
+    valid_edges = edges - set(unknown_edges) - set(self_edges)
+
+    # Kahn's algorithm independently detects cycles and builds an ordering.
+    outgoing: dict[str, set[str]] = {node: set() for node in expected_nodes}
+    indegree = {node: 0 for node in expected_nodes}
+    for before, after in valid_edges:
+        outgoing[before].add(after)
+        indegree[after] += 1
+    ready = [node for node, degree in indegree.items() if degree == 0]
+    visited_count = 0
+    while ready:
+        node = ready.pop()
+        visited_count += 1
+        for child in outgoing[node]:
+            indegree[child] -= 1
+            if indegree[child] == 0:
+                ready.append(child)
+    acyclic = visited_count == len(expected_nodes)
+
+    expected_edges = {tuple(edge) for edge in key.get("required_edges", [])}
+    expected_relations = _replay_closure(expected_nodes, expected_edges)
+    actual_relations = _replay_closure(expected_nodes, valid_edges) if acyclic else set()
+    missing = sorted(expected_relations - actual_relations)
+    gratuitous = sorted(actual_relations - expected_relations)
+    inventory_ok = not missing_nodes and not extra_nodes and not duplicate_nodes
+    dependency_ok = not missing and not gratuitous and not unknown_edges and not self_edges and acyclic
+    return {
+        "passed": not errors and inventory_ok and dependency_ok,
+        "errors": errors,
+        "node_inventory": {"passed": inventory_ok, "missing": missing_nodes,
+                           "extra": extra_nodes, "duplicates": duplicate_nodes},
+        "dependencies": {"passed": dependency_ok,
+                         "missing_relations": [list(edge) for edge in missing],
+                         "gratuitous_relations": [list(edge) for edge in gratuitous],
+                         "unknown_edges": [list(edge) for edge in unknown_edges],
+                         "self_edges": [list(edge) for edge in self_edges],
+                         "acyclic": acyclic},
+    }
+
+
+def replay(observations_path: Path, key_path: Path) -> dict[str, Any]:
+    """Independently verify a portable first-attempt JSONL archive offline."""
+    observations = _json_lines(observations_path)
+    keys = _json_lines(key_path)
+    obs_by_id = {row.get("id"): row for row in observations}
+    key_by_id = {row.get("id"): row for row in keys}
+    duplicate_observation_ids = len(obs_by_id) != len(observations)
+    duplicate_key_ids = len(key_by_id) != len(keys)
+    ids_match = set(obs_by_id) == set(key_by_id)
+    cells: list[dict[str, Any]] = []
+
+    for cell_id in sorted(set(obs_by_id) & set(key_by_id)):
+        row, key = obs_by_id[cell_id], key_by_id[cell_id]
+        capture_checks = row.get("capture_validation", {}).get("checks", {})
+        item_types = row.get("item_types", [])
+        capture_ok = (
+            row.get("backend") == "live"
+            and row.get("model") == MODEL
+            and row.get("effort") == EFFORT
+            and row.get("exit_code") == 0
+            and isinstance(item_types, list)
+            and "agent_message" in item_types
+            and all(item in {"reasoning", "agent_message"} for item in item_types)
+            and row.get("capture_validation", {}).get("passed") is True
+            and all(capture_checks.get(name) is True for name in (
+                "model", "effort", "exit_code", "completed_turn", "agent_message", "allowed_items"
+            ))
+        )
+        plan = _replay_score(row.get("answer"), key)
+        stored_candidate = row.get("candidate_score", {})
+        stored_score = row.get("score", {})
+        stored_nodes = stored_candidate.get("node_inventory", {})
+        stored_dependencies = stored_candidate.get("dependencies", {})
+        independent_nodes = plan["node_inventory"]
+        independent_dependencies = plan["dependencies"]
+        stored_consistent = (
+            stored_candidate.get("passed") is plan["passed"]
+            and stored_score.get("passed") is plan["passed"]
+            and stored_score == stored_candidate
+            and stored_candidate.get("format_compliance", {}).get("passed") is (not plan["errors"])
+            and stored_nodes.get("passed") is independent_nodes["passed"]
+            and stored_nodes.get("missing") == independent_nodes["missing"]
+            and stored_nodes.get("extra") == independent_nodes["extra"]
+            and stored_nodes.get("duplicates") == independent_nodes["duplicates"]
+            and stored_dependencies.get("passed") is independent_dependencies["passed"]
+            and stored_dependencies.get("missing_relations") == independent_dependencies["missing_relations"]
+            and stored_dependencies.get("gratuitous_relations") == independent_dependencies["gratuitous_relations"]
+            and stored_dependencies.get("unknown_edges") == independent_dependencies["unknown_edges"]
+            and stored_dependencies.get("self_edges") == independent_dependencies["self_edges"]
+            and stored_dependencies.get("acyclic") is independent_dependencies["acyclic"]
+        )
+        identity_ok = row.get("pair_id") == key.get("pair_id") and row.get("variant") == key.get("variant")
+        cells.append({
+            "id": cell_id,
+            "pair_id": key.get("pair_id"),
+            "variant": key.get("variant"),
+            "capture_valid": capture_ok,
+            "identity_valid": identity_ok,
+            "independent_score": plan,
+            "stored_score_matches": stored_consistent,
+            "passed": capture_ok and identity_ok and stored_consistent and plan["passed"],
+        })
+
+    all_cells_passed = (
+        len(observations) == 10 and len(keys) == 10 and len(cells) == 10
+        and not duplicate_observation_ids and not duplicate_key_ids and ids_match
+        and all(cell["passed"] for cell in cells)
+    )
+    return {
+        "observations": str(observations_path),
+        "keys": str(key_path),
+        "observation_count": len(observations),
+        "key_count": len(keys),
+        "ids_match": ids_match,
+        "duplicate_observation_ids": duplicate_observation_ids,
+        "duplicate_key_ids": duplicate_key_ids,
+        "passed_cells": sum(cell["passed"] for cell in cells),
+        "total_cells": len(cells),
+        "all_ten_passed": all_cells_passed,
+        "cells": cells,
+    }
+
+
 def _closure(nodes: list[str], edges: list[tuple[str, str]]) -> set[tuple[str, str]]:
     outgoing: dict[str, set[str]] = {node: set() for node in nodes}
     for before, after in edges:
@@ -527,6 +702,8 @@ def main(argv: list[str] | None = None) -> int:
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--fixture", action="store_true", help="Use deterministic offline plans; makes no model calls.")
     modes.add_argument("--live", action="store_true", help="Use the G1 Luna xhigh capture wrapper.")
+    modes.add_argument("--replay", type=Path, help="Independently replay a compact first-attempt JSONL archive offline.")
+    parser.add_argument("--key-file", type=Path, help="Separate private-key JSONL required by --replay.")
     parser.add_argument("--resume", type=Path, help="Resume this run, skipping every recorded attempt.")
     parser.add_argument("--output-root", type=Path, default=RUNS_DIR)
     parser.add_argument("--seed", type=int, default=SEED, help="Fixed design seed for a new run.")
@@ -537,9 +714,19 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--limit must be positive")
     if args.resume and args.without_crosstalk:
         parser.error("--without-crosstalk is only for a new run; a resumed run uses its saved manifest")
+    if args.replay and not args.key_file:
+        parser.error("--replay requires --key-file with the separate coordinator key JSONL")
+    if not args.replay and args.key_file:
+        parser.error("--key-file is only used with --replay")
+    if args.replay and (args.resume or args.limit is not None or args.without_crosstalk):
+        parser.error("--replay cannot be combined with run or resume options")
 
-    mode = "live" if args.live else "fixture"
     try:
+        if args.replay:
+            result = replay(args.replay, args.key_file)
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return 0 if result["all_ten_passed"] else 1
+        mode = "live" if args.live else "fixture"
         summary = run(mode, args.resume, args.output_root, args.seed, not args.without_crosstalk, args.limit)
     except Exception as exc:
         print(f"planner_trial: {type(exc).__name__}: {exc}", file=sys.stderr)

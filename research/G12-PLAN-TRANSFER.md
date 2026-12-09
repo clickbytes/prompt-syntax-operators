@@ -53,3 +53,17 @@ The fixture emits plans using the full transitive closure, so it checks that equ
 ## Interpretation
 
 Report cell-level and paired-variant results by graph type. These prompts are a development sample for checking whether the task, capture wrapper and scorer behave as intended. A later validation should use reserved task wording, frozen criteria, an appropriate comparison condition and independent review of the private-key mapping before any outcome is interpreted as evidence about planning generally.
+
+## First series and offline replay
+
+The first live series completed all ten cells: 10/10 cell scores passed, with both neutral-ID variants passing for each of the five graph types. The portable first-attempt records are in [`g12-planner-observations.jsonl`](data/g12-planner-observations.jsonl). The separate coordinator key is under the archived run directory at `analysis/coordination/runs/g12-first-series/planner-trial-20261209T151455.457945Z-d5398710/keys/private-key.jsonl`.
+
+Replay the compact archive and compare its stored scores to a separate offline implementation that rebuilds node inventory, acyclicity and transitive reachability from the answer and private key:
+
+```powershell
+research\analysis\coordination\.venv\Scripts\python.exe research\analysis\coordination\planner_trial.py --replay research\data\g12-planner-observations.jsonl --key-file research\data\g12-planner-keys.jsonl
+```
+
+The replay checks all ten IDs, pair/variant identity, capture metadata and validation flags, recomputed scores, and agreement with the saved score fields. It exits successfully only when all ten cells pass. This replay made no model calls. The compact archive retains the capture validator's `completed_turn` check, not the original raw event stream, so replay can verify the recorded flag but cannot independently inspect that event again.
+
+The result is limited to one Luna xhigh profile, one English instruction arm, ten first attempts across five hand-authored task types, and three or four tasks per graph. It includes no child execution or downstream outcome, and it does not compare planning with another instruction strategy. The offline replay verifies record-to-key scoring consistency; it does not independently establish that the key itself is the only defensible reading of each brief. Treat 10/10 as a development result for these packets, not validation of unrestricted planning.
