@@ -1,0 +1,20 @@
+description: G11 source handoffs across three instruction spellings
+prompts:
+  - english
+  - named
+  - ascii
+providers:
+  - id: file://provider.py
+    config:
+      pythonExecutable: .venv/Scripts/python.exe
+defaultTest:
+  assert:
+    - type: javascript
+      value: JSON.parse(output).passed === true
+tests:
+  - vars:
+      case: agree
+  - vars:
+      case: conflict
+  - vars:
+      case: pending

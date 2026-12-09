@@ -216,7 +216,8 @@ class Validator(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp = tempfile.mkdtemp(prefix="check-test-")
         cls.clean = os.path.join(cls.tmp, "_base")
-        shutil.copytree(ROOT, cls.clean, ignore=shutil.ignore_patterns(".git", "__pycache__", ".pytest_cache", ".venv"))
+        shutil.copytree(ROOT, cls.clean, ignore=shutil.ignore_patterns(
+            ".git", "__pycache__", ".pytest_cache", ".venv", "node_modules", "runs"))
 
     @classmethod
     def tearDownClass(cls):

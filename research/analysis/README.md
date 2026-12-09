@@ -1,5 +1,7 @@
 # Analysis guide
 
+The [coordination harness](coordination/README.md) runs and traces the G11 handoffs, G12 plan checks and G13 routing examples.
+
 How a reader reproduces each number. Every calculation the records or the manuscript quote has a row here: the claim, the script, its inputs, the command and what a run verifies. For a new or revised calculation, update its row in the same change.
 
 ## Rules for a calculation
