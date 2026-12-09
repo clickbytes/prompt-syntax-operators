@@ -20,3 +20,20 @@ Use one first attempt per assignment in seeded order. The host checks that both 
 ## Decision rule
 
 Report exact binding maps, usable final answers, correct reversal pairs, calls, and cached/uncached input and output tokens. The plan passes only if the binding map and the signed result are correct. A deterministic host parse is an implementation control on supported syntax. The host arm uses one fewer model call by design. A correct consumer arithmetic result under a wrong map cannot rescue the plan. Ties on four packets retain the existing default. Confirm generality, cost savings and authoring preferences on separate, reserved tasks before adopting middleware.
+
+## Result on 2026-12-09
+
+| Arm | Usable plans | Both cross-report directions | Both within-report directions | Calls | Uncached input | Cached input | Output |
+|---|---:|---|---|---:|---:|---:|---:|
+| Human English | 3/4 | Yes | No | 7 | 39,868 | 43,776 | 723 |
+| Taught notation | 4/4 | Yes | Yes | 8 | 43,233 | 51,072 | 419 |
+| Expanded English | 3/4 | No | Yes | 7 | 39,638 | 43,776 | 544 |
+| Host binding | 4/4 | Yes | Yes | 4 | 14,942 | 32,512 | 121 |
+
+Two model binders added a literal `report.` prefix to each catalog entry. Both assignments stopped at the binding check, before any consumer received numbers. Every launched consumer returned the correct signed difference. A secondary inspection that removes the extra prefix recovers both intended maps, but the original failure counts stand. The [archive](data/g14-binding-observations.jsonl) is from the design frozen at `ca309a0`. Reproduce the counts from the repository root with `python research/analysis/coordination/binding_trial.py research/data/g14-binding-observations.jsonl`.
+
+The host-binding arm resolved the authored expression and saved one model call per successful plan relative to the raw-notation arm. This is a predictable consequence of the two execution paths. With a tiny fixed grammar, the host can reliably resolve these references. The experiment leaves open whether authoring the references is easier or less error-prone for people.
+
+## Follow-up prediction
+
+An output instruction showing the schematic path `report.field` may invite the binder to copy the word `report`. Compare the original English shape instruction with a directive to copy one listed path verbatim. Keep the four English directives and the fresh catalog identical across arms. Use eight first calls in seeded order, score exact maps without correction, and record a tie as inconclusive about improvement. This is a targeted development probe selected after inspecting G14. It measures the binder stage only.
