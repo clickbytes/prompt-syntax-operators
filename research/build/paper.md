@@ -19,6 +19,7 @@ Prompt Operators contributors
 | Id | Decision | Date |
 | --- | --- | --- |
 | [D-0001](../decisions/D-0001.md) | The project is kept as a research compendium of records, with one validator and generated views | 2026-12-03 |
+| [D-0002](../decisions/D-0002.md) | Separate directive provenance, interpretation and host authorization in architecture trials | 2026-12-09 |
 
 ## 2. Claims and their evidence
 

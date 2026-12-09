@@ -25,4 +25,6 @@ The reader is implemented. Agent effectiveness and token savings remain open que
 
 The three original schedules await collection. The separate [G1 client pilot](research/G1-CLIENT-RESULTS.md) reports paired results for 48 responses across six arms on Luna xhigh. The [G2 word-budget study](research/G2-WORD-BUDGETS.md) reports eight first answers and a separate diagnostic covering four revisions of earlier failures. Manifest generators run from the research directory print JSON Lines without starting agents.
 
+[G3](research/G3-PRIORITY.md) records 32 priority choices under swapped rankings and presentation orders. [G4](research/G4-SOURCE-MATERIAL.md) records 12 source choices with quoted editor notes. The [architecture decision](research/decisions/D-0002.md) describes the message channels and interpretation strategies used in these trials.
+
 Expand or retire operators according to measured usefulness against plain English and existing combinations. Include teaching, correction and usage costs. An agent should be able to follow a clue and conclude that the clue fails.
