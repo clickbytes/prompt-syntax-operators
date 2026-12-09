@@ -20,6 +20,7 @@ Prompt Operators contributors
 | --- | --- | --- |
 | [D-0001](../decisions/D-0001.md) | The project is kept as a research compendium of records, with one validator and generated views | 2026-12-03 |
 | [D-0002](../decisions/D-0002.md) | Separate directive provenance, interpretation and host authorization in architecture trials | 2026-12-09 |
+| [D-0003](../decisions/D-0003.md) | Retain English as the incumbent after the first five client generations | 2026-12-09 |
 
 ## 2. Claims and their evidence
 
