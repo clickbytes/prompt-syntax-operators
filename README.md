@@ -27,4 +27,6 @@ The three original schedules await collection. The separate [G1 client pilot](re
 
 [G3](research/G3-PRIORITY.md) records 32 priority choices under swapped rankings and presentation orders. [G4](research/G4-SOURCE-MATERIAL.md) records 12 source choices with quoted editor notes. The [architecture decision](research/decisions/D-0002.md) describes the message channels and interpretation strategies used in these trials.
 
+The [architecture status](research/ARCHITECTURE-STATUS.md) links each branch to its evidence and open questions, including the [G5 hybrid comparison](research/G5-HYBRID.md) and [teaching cost analysis](research/G1-TEACHING-COST.md).
+
 Expand or retire operators according to measured usefulness against plain English and existing combinations. Include teaching, correction and usage costs. An agent should be able to follow a clue and conclude that the clue fails.
