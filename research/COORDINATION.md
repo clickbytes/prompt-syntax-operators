@@ -40,6 +40,8 @@ When a plan fails, inspect the first disagreement in the trace. An incorrect dep
 
 These are separate development probes. G11 supplied the graph, G12 scored planning only, G13 started from scripted incoming reports and G14 used scripted upstream values. The observed performance of a composed system remains open.
 
+The G12 plans also illustrate how to size a worker pool. Scheduling all ready tasks in waves gives widths of 1–1–1–1 for the serial plan, 2–1–1 for fan-in, 1–2–1 for fork-join, 2–1 for the shared-topic control, and 3 for the parallel deliverables. Both ID variants give the same widths. These are potential concurrency levels derived from the recorded graphs. G12 measured no execution times. A team cap of six would leave spare slots on every one of these packets.
+
 ## Next experiment
 
 Run one fresh task from goal through execution. Give the planner an artifact catalog and available workers, then collect a plan with named inputs and outputs. The host checks that each required input has a producer, that every reference exists and that the graph has no cycles. Execute the accepted graph using only the actual bound inputs. Change one producer's result, keep its identity fixed and check whether both the downstream decision and any conditional follow-up change as predicted. Run the same packet with a hand-authored reference graph. Count a rejected plan, a worker timeout and an incorrect final decision as separate failure stages within the first-attempt denominator. This comparison can isolate the cost of letting the model author the work graph.
