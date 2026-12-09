@@ -33,4 +33,4 @@ Expand or retire operators according to measured usefulness against plain Englis
 
 The [G6–G10 diagnostics](research/SECOND-CYCLE.md) compare English with taught ASCII on source selection, scoped references, ranked lists and eligibility.
 
-The [G11–G14 coordination studies](research/COORDINATION.md) test source handoffs, dependency planning, conditional delegation and bindings between result fields. Each study includes first-attempt records and an offline replay.
+The [G11–G15 coordination studies](research/COORDINATION.md) test source handoffs, dependency planning, conditional delegation and bindings between result fields. In G15 a host executed both supplied and model-authored plans through the final delivery. Each study includes first-attempt records and an offline replay.

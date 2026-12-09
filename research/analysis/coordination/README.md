@@ -31,3 +31,9 @@ Run `.venv\Scripts\python.exe runner.py --plan reference-plan.json` to validate 
 Run `.venv\Scripts\python.exe routes.py --fixture all` for the LangGraph routing examples. The fixtures include conflicting findings, a pending report and a missing worker. Each route records the selected branch. A routing example exercises the host's decision about the next step.
 
 To replay the host routing decision on a captured handoff, run `.venv\Scripts\python.exe routes.py --input runs/<trace>/outputs/run.json` with the actual trace directory. Run `.venv\Scripts\python.exe -m unittest test_coordination` for the offline regression checks.
+
+## G15 paired plan execution
+
+From this directory, run `python g15_score.py ../../data/g15-paired-plans.jsonl` to reconstruct both arms from the archived first attempts. The output shows each plan's effective source bindings, first failure, physical usage and logical cost per usable plan. Run `python -m unittest test_g15` for the offline controls, including a valid port swap that produces a misleadingly correct final receipt.
+
+The [G15 protocol and results](../../G15-PAIRED-PLANS.md) specify the four packet changes and scoring rules. For a separate live replication, `python g15_execute.py --series runs/replication.jsonl` calls the signed-in Luna client and requires a new output file in an existing directory. Each completed pair is flushed to that file. Raw client traces stay under `runs/g15/`.

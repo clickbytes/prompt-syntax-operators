@@ -30,3 +30,42 @@ The denominator is four scheduled plans per arm. Pass a plan only when all requi
 Report the paired outcomes and first failure per packet. Report physical calls/usage once, plus each arm's logical cost if run by itself (including planning for the model arm). Preserve cached input, uncached input, output and elapsed request time. Distinguish summed call time from end-to-end wall time; exact-request reuse can reduce the latter. Per-usable-plan figures divide all attempts' cost by usable plans. An arm with zero successes has no such estimate. Leave missing usage unknown.
 
 If only the generated plan misbinds a field, change how named references are chosen. If both plans fail at the same shared stage, change its brief or role contract. If both pass all four, keep the current notation and prioritize a fresh topology. A transport failure is reported separately from a semantic failure. The experiment has one task family, one profile and no sealed confirmation set.
+
+## Results, 2026-12-09
+
+The reference and generated plans each passed **4/4 first attempts**. We froze the protocol at `99864cc` and the executable and scorer at `9f1dd3f`. Codex CLI 0.174.0 ran GPT-6 Luna at xhigh through the existing client instruction-file wrapper. Each generated plan assigned Harbor to available stock and Quay to demand. The planner used three different sets of task names across the four packets.
+
+| Packet | Reference delivered | Generated delivered | Shared calls / physical calls | Pair wall time | Logical critical path, reference / generated |
+|---|---|---|---:|---:|---:|
+| Base | DIRECT READY +5 | DIRECT READY +5 | 3 / 4 | 39.64 s | 24.91 / 39.60 s |
+| A only | DIRECT SHORT −3 | DIRECT SHORT −3 | 3 / 4 | 36.27 s | 21.28 / 36.23 s |
+| B only | DIRECT SHORT −4 | DIRECT SHORT −4 | 3 / 4 | 40.80 s | 23.84 / 40.76 s |
+| Discrepancy | AUDIT SHORT −2, RCPT-L7-204 | AUDIT SHORT −2, RCPT-L7-204 | 4 / 5 | 55.61 s | 37.30 / 55.56 s |
+
+On the discrepancy packet the coordinator identified lot L7 and both actual revisions in its brief. The host sent that text in the user message with the signed register. The audit worker returned the L7 receipt and signed delta. The host forwarded its result. On the other three packets the coordinator returned a decision directly. Every source-reader pair overlapped in wall time. All 17 physical calls returned usage and a successful exit. There were no retries.
+
+### Cost per usable plan
+
+| Accounting | Usable / scheduled | Calls | Uncached input tokens | Cached input tokens | Output tokens | Sum of call time |
+|---|---:|---:|---:|---:|---:|---:|
+| Reference, logical | 4 / 4 | 13 | 137,539 | 14,592 | 893 | 153.57 s |
+| Generated, logical | 4 / 4 | 17 | 179,729 | 21,888 | 2,196 | 218.38 s |
+| Physical collection | 4 pairs | 17 | 179,729 | 21,888 | 2,196 | 218.38 s |
+
+Per usable reference plan the client reported 34,384.75 uncached input tokens, 3,648 cached input tokens and 223.25 output tokens. Per usable generated plan the corresponding figures were 44,932.25, 5,472 and 549. The four planner calls added an average **16.20 seconds** to the logical critical path. Critical paths count the longer of the two concurrent reader durations and add sequential call durations. The four measured case wall times summed to 172.31 seconds. Token counts include the client wrapper and its runtime context.
+
+Thirteen physical calls supplied results to both arms, including the audit worker. Adding the two logical rows would double-count them. The 4/4 comparison establishes that four fresh planner responses produced the intended behavior on this catalog. There were four executions and four separately observed planning costs. The downstream responses were paired by design. Reliability on a new graph, the effect of ASCII spelling and the cost of a production intermediary all remain open.
+
+### Decision for G16
+
+Keep the named-input JSON and the host's reference and cycle checks. Use the reference plan when this catalog and workflow are already known. Test one new dependency shape before investing in an intermediary between the user and the model.
+
+```text
+select lot from manifest
+  ├─ read Harbor for selected lot ─┐
+  └─ read Quay for selected lot ───┴─ reconcile findings → decision or audit
+```
+
+In G16 the lot ID first appears in the selector's actual response. Freeze a reference graph, then ask a planner to bind both readers to that output. Pair two packets with the same reports and a different selection in the manifest. Each report must contain both lots, with distinguishable outcomes. A usable plan must deliver the newly selected lot to both readers and return the correct result. Record the first broken binding and cost per usable plan. This directly tests whether a model-authored plan can carry one computed value to multiple consumers.
+
+The [portable records](data/g15-paired-plans.jsonl) include actual messages, responses, recorded durations and consumer IDs. From the repository root, run `python research/analysis/coordination/g15_score.py research/data/g15-paired-plans.jsonl` for offline replay.
