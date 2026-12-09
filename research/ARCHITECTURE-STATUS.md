@@ -13,3 +13,5 @@
 | Hybrid interpretation | In [G5](G5-HYBRID.md) raw notation, English expansion and both together each gave the expected decision and count in 4 of 4 cells. | Retain hybrid as an experimental arm. | Packets on which the representations diverge before testing redundancy. |
 
 These are development decisions for the recorded client configuration. The source records are [G1](G1-CLIENT-RESULTS.md), [G2](G2-WORD-BUDGETS.md), [G3](G3-PRIORITY.md), [G4](G4-SOURCE-MATERIAL.md), the [delegation probe](questions/Q-0012.md) and [paired usage](G1-TEACHING-COST.md).
+
+[G6–G10](SECOND-CYCLE.md) found one substantive source-selection error with taught ASCII in ten paired cases. English remains the incumbent for the next source-selection trial.

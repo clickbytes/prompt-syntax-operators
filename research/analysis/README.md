@@ -30,3 +30,5 @@ Run `python analysis/check_snapshot.py analysis/results/g1-preparation` to indep
 ## Simulations
 
 A simulation lives in `simulations/<model>/` with a README that states the question it answers, its parameters, the command and the check. Report what the model shows and how sensitive that is to its parameters separately from empirical support: a simulation changes the status of no observation.
+
+Run 'python analysis/second_cycle.py' from the research directory to replay the five G6–G10 exact-answer comparisons from the archived client observations.

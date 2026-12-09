@@ -30,3 +30,5 @@ The three original schedules await collection. The separate [G1 client pilot](re
 The [architecture status](research/ARCHITECTURE-STATUS.md) links each branch to its evidence and open questions, including the [G5 hybrid comparison](research/G5-HYBRID.md) and [teaching cost analysis](research/G1-TEACHING-COST.md).
 
 Expand or retire operators according to measured usefulness against plain English and existing combinations. Include teaching, correction and usage costs. An agent should be able to follow a clue and conclude that the clue fails.
+
+The [G6–G10 diagnostics](research/SECOND-CYCLE.md) compare English with taught ASCII on source selection, scoped references, ranked lists and eligibility.
