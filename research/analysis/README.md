@@ -20,6 +20,8 @@ One table row per calculation, with these columns: the claim, the script, its in
 | --- | --- | --- | --- | --- |
 | G1 architecture pilot | generation.py | data/generation-items.json | `python analysis/generation.py` | Deterministic assignments with separate system and user content |
 | G1 preparation snapshot | freeze_generation.py | G1 assignments and scoring keys | `python analysis/freeze_generation.py analysis/results/g1-preparation` | Exact role-tagged messages, private coordinator key, frozen items and byte hashes |
+| Client pilot outcomes | reproduce_client_results.py | Tracked G1–G5 observations, fixed designs and reviewer records | `python analysis/reproduce_client_results.py` | Recomputed target counts, source choices and usable answers; requires no model calls |
+| Paired teaching cost | teaching_cost.py | G1 observations, coordinator keys and reconciled ratings | `python analysis/teaching_cost.py` | Signed token and target deltas for each task in four contrasts |
 
 The exporter requires a new output directory. Send only the two objects in a request's messages array to its participant. Keep the keys and the copy of the input items with the coordinator.
 
