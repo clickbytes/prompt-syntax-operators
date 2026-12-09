@@ -8,6 +8,7 @@ import catalog_copy_probe
 import conditional_trial
 import g11_series
 import planner_trial
+from derive_graph import resolve_inputs
 
 
 DATA = Path(__file__).resolve().parents[2] / "data"
@@ -30,6 +31,24 @@ def replay():
     archived_keys = load("g12-planner-keys.jsonl")
     if sorted(keys, key=lambda k: k["id"]) != sorted(archived_keys, key=lambda k: k["id"]):
         raise ValueError("G12 key differs from frozen design")
+
+    # Post-collection check of the proposed common port representation.
+    example = json.loads(Path(__file__).with_name("bound-plan.json").read_bytes())
+    ports = example["tasks"]["reconcile"]["inputs"]
+    for cell in first:
+        stages = cell["stages"]
+        sent = json.loads(stages["reconcile"]["messages"][1]["content"])
+        produced = {node: {"finding": json.loads(stages[node]["answer"])} for node in ("check_a", "check_b")}
+        produced["packet"] = {"claim": g11_series.CASES[cell["case"]]["claim"]}
+        actual = resolve_inputs(ports, produced)
+        if actual != {"claim": sent["claim"], "left": sent["findings"]["check_a"], "right": sent["findings"]["check_b"]}:
+            raise ValueError("Bound plan differs from G11 archived handoff")
+    for cell in bindings:
+        if cell["consumer"] is not None:
+            mapping = binding_trial.binding_for(cell["arm"], cell["case"], cell["binder"])
+            sent = json.loads(cell["consumer"]["messages"][1]["content"])
+            if resolve_inputs(mapping, binding_trial.REPORTS) != sent:
+                raise ValueError("Bound plan differs from G14 archived inputs")
 
     calls = [c for row in first for c in row["stages"].values()] + plans
     for rows, stages in ((branches, ("coordinator", "child")), (bindings, ("binder", "consumer"))):

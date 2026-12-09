@@ -16,6 +16,10 @@ flowchart LR
 
 In G11 the host supplies the edges and controls when a node is ready. The coordinator decides what the two findings imply. In G12 the model proposes edges and a checker compares them with the data each task needs. In G13 the model decides whether to open another task and writes the brief that the child actually receives.
 
+The [machine-readable example](analysis/coordination/bound-plan.json) names each input, its producer and the producer's output field. Run `python research/analysis/coordination/derive_graph.py research/analysis/coordination/bound-plan.json` from the repository root. It regenerates the G11 predecessor map and returns two scheduling waves: first `check_a` and `check_b`, then `reconcile`. This offline derivation is a reference implementation for future trials. It verifies declared references and cycles. A swap between valid left and right sources preserves the same order, so source and port semantics still require a task-specific check.
+
+The same reference resolver reconstructed the archived coordinator inputs in all 15 G11 plans and the numeric inputs of all 14 consumers that started in G14. This is a retrospective compatibility check. Those live trials ran the frozen runners described in the individual studies.
+
 | Step | Evidence to keep | What advancing requires |
 |---|---|---|
 | 1. Run a supplied graph | Actual inputs and answers for both sources and their consumer | Changing only A, then only B, changes the decision as required. |
