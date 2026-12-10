@@ -34,3 +34,9 @@ Expand or retire operators according to measured usefulness against plain Englis
 The [G6–G10 diagnostics](research/SECOND-CYCLE.md) compare English with taught ASCII on source selection, scoped references, ranked lists and eligibility.
 
 The [G11–G15 coordination studies](research/COORDINATION.md) test source handoffs, dependency planning, conditional delegation and bindings between result fields. In G15 a host executed both supplied and model-authored plans through the final delivery. Each study includes first-attempt records and an offline replay.
+
+## Licence
+
+Public domain. Everything written for this project (text, data and code) is dedicated to the public domain under [CC0 1.0](LICENSE): no rights are claimed, and anyone may copy, change and use it for any purpose without asking. Third-party material keeps its own licence; it is listed in [`CREDITS.md`](CREDITS.md) and marked file by file in [`REUSE.toml`](REUSE.toml).
+
+If you think I deserve a contribution, please put my name somewhere in credits list. That should warm my heart <3
