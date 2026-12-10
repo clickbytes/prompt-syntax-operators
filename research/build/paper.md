@@ -19,6 +19,8 @@ Prompt Operators contributors
 | Id | Decision | Date |
 | --- | --- | --- |
 | [D-0001](../decisions/D-0001.md) | The project is kept as a research compendium of records, with one validator and generated views | 2026-12-03 |
+| [D-0002](../decisions/D-0002.md) | Separate directive provenance, interpretation and host authorization in architecture trials | 2026-12-09 |
+| [D-0003](../decisions/D-0003.md) | Retain English as the incumbent after the first five client generations | 2026-12-09 |
 
 ## 2. Claims and their evidence
 
@@ -43,3 +45,7 @@ The questions this work has not settled, each with what would close it and what 
 | [Q-0007](../questions/Q-0007.md) | Does performance transfer to new tasks and agents? | proposed | data | Repeat on sealed fresh tasks and independent sessions. Report within-profile paired effects and uncertainty across tasks. |
 | [Q-0008](../questions/Q-0008.md) | Which named syntax do first-time readers interpret accurately? | proposed | data | Randomize readers to one of ::name, \|(name), [name]. Keep words and tasks fixed. Score deliverable, scope and whether agents start. Record time and previous exposure. |
 | [Q-0009](../questions/Q-0009.md) | Do smaller agents interpret named and ASCII forms equivalently? | proposed | data | Complete the small-agent pilot, report all paired results and failures by profile, and freeze a held-out replication design before making a general claim. |
+| [Q-0010](../questions/Q-0010.md) | Does moving a fixed directive between message roles change adherence? | proposed | data | Cross role and spelling on paired items. Keep the teaching text fixed and log the rendered messages. Report role effects separately from formatting effects. |
+| [Q-0011](../questions/Q-0011.md) | Do source passages containing operator syntax change agent behavior? | proposed | data | Compare clean and annotated versions of benign source passages using the same directive. Check payload preservation at dispatch and score behavior separately. Record the numerator and denominator for both. |
+| [Q-0012](../questions/Q-0012.md) | Do delegated briefs preserve the parent's source and length requirements? | proposed | data | Score generated briefs before dispatch. Compare child answers from generated and reference briefs with matched budgets. Count missing requirements separately from failed execution. |
+| [Q-0013](../questions/Q-0013.md) | When does host expansion outperform direct interpretation of the same operator? | proposed | data | Compare raw named and compact forms, canonical expansion and human English with paired tasks in the same role and profile. Freeze acceptance criteria and cost accounting before confirmation on reserved tasks. If validat… |

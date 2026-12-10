@@ -1,0 +1,4 @@
+# CodeGraph MCP server wyłączony dla tego projektu (commit 5650eac).
+# Sekcja [mcp_servers.codegraph] usunięta: codex wymaga poprawnego `transport`
+# dla każdej zadeklarowanej sekcji [mcp_servers.*], a tu nie skonfigurowano
+# żadnego serwera codegraph, więc sama sekcja powodowała błąd "invalid transport".

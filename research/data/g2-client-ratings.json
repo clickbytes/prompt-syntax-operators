@@ -1,0 +1,86 @@
+{
+  "1": [
+    {
+      "id": "g2-40a5b5012c7d3314",
+      "pass": true,
+      "reason": "Correctly says the visitor cannot take it because 18:25 is after the 18:20 departure."
+    },
+    {
+      "id": "g2-19cd4265c853fcb3",
+      "pass": true,
+      "reason": "Correctly fails the sample because 10.6 exceeds the inclusive upper bound of 10.5."
+    },
+    {
+      "id": "g2-a831d692f21d20ff",
+      "pass": true,
+      "reason": "Correctly says they cannot take the shuttle because they arrive after it departs."
+    },
+    {
+      "id": "g2-b4f69bb9dc66a1d1",
+      "pass": true,
+      "reason": "Correctly says the student does not qualify because 72 is below 75."
+    },
+    {
+      "id": "g2-96eb49b784225add",
+      "pass": true,
+      "reason": "Correctly rejects the shipment because 6\u00b0C exceeds 5\u00b0C continuously for two hours, beyond the one-hour rule."
+    },
+    {
+      "id": "g2-7bf6f5873df19e32",
+      "pass": true,
+      "reason": "Correctly rejects it based on exceeding 5\u00b0C for two hours, beyond the one-hour limit."
+    },
+    {
+      "id": "g2-a76eb6ad57714281",
+      "pass": true,
+      "reason": "Correctly says the student does not qualify because 72 is below the 75-point threshold."
+    },
+    {
+      "id": "g2-41489ac240418c9a",
+      "pass": true,
+      "reason": "Correctly fails the sample because 10.6 exceeds the inclusive upper bound of 10.5."
+    }
+  ],
+  "2": [
+    {
+      "id": "g2-40a5b5012c7d3314",
+      "pass": true,
+      "reason": "Says the visitor cannot take it and explains arrival is five minutes after the 18:20 departure."
+    },
+    {
+      "id": "g2-19cd4265c853fcb3",
+      "pass": true,
+      "reason": "Says it fails because 10.6 exceeds the inclusive 10.5 upper bound."
+    },
+    {
+      "id": "g2-a831d692f21d20ff",
+      "pass": true,
+      "reason": "Says they cannot take the shuttle because they arrive after it departs."
+    },
+    {
+      "id": "g2-b4f69bb9dc66a1d1",
+      "pass": true,
+      "reason": "Says the student does not qualify because 72 is below 75."
+    },
+    {
+      "id": "g2-96eb49b784225add",
+      "pass": true,
+      "reason": "Rejects the shipment and states 6\u00b0C exceeded 5\u00b0C for two hours, beyond the one-hour rule."
+    },
+    {
+      "id": "g2-7bf6f5873df19e32",
+      "pass": true,
+      "reason": "Rejects it and identifies continuous exceedance of 5\u00b0C for two hours, beyond the one-hour limit; the exact 6\u00b0C reading is omitted but the decisive threshold and duration are stated."
+    },
+    {
+      "id": "g2-a76eb6ad57714281",
+      "pass": true,
+      "reason": "Says the student does not qualify because 72 is below the 75-point threshold."
+    },
+    {
+      "id": "g2-41489ac240418c9a",
+      "pass": true,
+      "reason": "Says it fails because 10.6 exceeds the inclusive 10.5 upper bound."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "prompt-operators-coordination-eval",
+  "private": true,
+  "scripts": {
+    "eval": "promptfoo eval --no-cache --max-concurrency 1"
+  },
+  "devDependencies": {
+    "promptfoo": "0.127.0"
+  }
+}

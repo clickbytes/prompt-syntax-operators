@@ -1,0 +1,22 @@
+{
+  "packet_fields": ["claim", "report_a", "report_b"],
+  "tasks": {
+    "check_a": {
+      "inputs": {"claim": "packet.claim", "source": "packet.report_a"},
+      "outputs": ["finding"]
+    },
+    "check_b": {
+      "inputs": {"claim": "packet.claim", "source": "packet.report_b"},
+      "outputs": ["finding"]
+    },
+    "reconcile": {
+      "inputs": {
+        "claim": "packet.claim",
+        "left": "check_a.finding",
+        "right": "check_b.finding"
+      },
+      "outputs": ["route", "decision"]
+    }
+  },
+  "returns": {"decision": "reconcile.decision", "route": "reconcile.route"}
+}

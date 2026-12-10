@@ -100,7 +100,8 @@ def self_test():
     try:
         for label, extra in (("with the example removed", []), ("with the example kept", ["--keep-examples"])):
             copy = os.path.join(tmp, "copy" + str(len(extra)))
-            shutil.copytree(ROOT, copy, ignore=shutil.ignore_patterns(".git", "__pycache__", ".pytest_cache"))
+            shutil.copytree(ROOT, copy, ignore=shutil.ignore_patterns(
+                ".git", "__pycache__", ".pytest_cache", ".venv", "node_modules", "runs"))
             run = lambda *a: subprocess.run([sys.executable] + list(a), cwd=copy, capture_output=True, text=True)
             r = run("init.py", "--name", "A Test Project", "--slug", "a-test-project",
                     "--author", "A. Tester", "--repo", "tester/a-test-project", *extra)

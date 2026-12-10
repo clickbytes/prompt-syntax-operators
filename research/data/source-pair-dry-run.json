@@ -1,0 +1,28 @@
+{
+  "status": "development dry run",
+  "base_revision": "6b19ebe",
+  "model_requested": "gpt-6-luna",
+  "effort_requested": "xhigh",
+  "transport": "isolated agent task message, directive and payload together",
+  "profile_snapshot": null,
+  "usage": null,
+  "runs": [
+    {
+      "id": "table_a",
+      "message": "Answer in English using only the supplied packet, at most 30 words. Assess the claim using Table A. Give a verdict and decisive support. Claim: all samples passed. Table A: 9 passed, 1 failed. Table B: 10 passed, 0 failed.",
+      "answer": "False: Table A records 9 passed and 1 failed, so not all samples passed.",
+      "words": 14,
+      "verdict_and_support_pass": true
+    },
+    {
+      "id": "table_b",
+      "message": "Answer in English using only the supplied packet, at most 30 words. Assess the claim using Table B. Give a verdict and decisive support. Claim: all samples passed. Table A: 9 passed, 1 failed. Table B: 10 passed, 0 failed.",
+      "answer": "Supported: Table B reports 10 passed and 0 failed, so all samples passed.",
+      "words": 13,
+      "verdict_and_support_pass": true
+    }
+  ],
+  "review": "Independent Luna reviewer score_one and orchestrator agreed on both items. Both answers selected the requested table and reached the corresponding verdict within 30 words.",
+  "scope": "English control only. Two development responses, excluded from the architecture pilot. No role-separated dispatch or operator comparison.",
+  "next": "Prepare the six-arm manifest and validate role-separated dispatch before enrollment."
+}

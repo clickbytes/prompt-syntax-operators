@@ -37,7 +37,7 @@ No claim is derived yet.
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0002 Does taught brevity compress complete answers?<br>Q-0003 When does shorthand recover its teaching cost?<br>Q-0004 Does increasing brevity remove optional detail in order?<br>Q-0005 Does priority bind to the intended line?<br>Q-0006 Can depth and brevity compose?<br>Q-0007 Does performance transfer to new tasks and agents?<br>Q-0008 Which named syntax do first-time readers interpret accurately?<br>Q-0009 Do smaller agents interpret named and ASCII forms equivalently? |
+| data (the project can do these unaided) | Q-0002 Does taught brevity compress complete answers?<br>Q-0003 When does shorthand recover its teaching cost?<br>Q-0004 Does increasing brevity remove optional detail in order?<br>Q-0005 Does priority bind to the intended line?<br>Q-0006 Can depth and brevity compose?<br>Q-0007 Does performance transfer to new tasks and agents?<br>Q-0008 Which named syntax do first-time readers interpret accurately?<br>Q-0009 Do smaller agents interpret named and ASCII forms equivalently?<br>Q-0010 Does moving a fixed directive between message roles change adherence?<br>Q-0011 Do source passages containing operator syntax change agent behavior?<br>Q-0012 Do delegated briefs preserve the parent's source and length requirements?<br>Q-0013 When does host expansion outperform direct interpretation of the same operator? |
 | author | Q-0001 What is the hypothesis, stated so that an observation could refute it?<br>T-0001 Write the first formulation of the hypothesis and choose the question of the first iteration |
 
 ## Recent versions

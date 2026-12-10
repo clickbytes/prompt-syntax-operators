@@ -1,0 +1,561 @@
+{
+  "adjudicated": 2,
+  "by_arm": [
+    {
+      "arm": "A",
+      "collected": 8,
+      "completed": 8,
+      "profile": "all",
+      "quality": {
+        "denominator": 8,
+        "passes": 8,
+        "rate": 1.0
+      },
+      "scheduled": 8,
+      "target": {
+        "denominator": 8,
+        "passes": 3,
+        "rate": 0.375
+      },
+      "usage": {
+        "cached_input_tokens": 21888,
+        "complete_records": 8,
+        "input_tokens": 94610,
+        "output_tokens": 1234,
+        "records": 8
+      },
+      "word_caps": {
+        "cap": {
+          "applicable": false,
+          "completed": 0,
+          "compliant": null,
+          "limit": 12,
+          "rate": null,
+          "scheduled": 0
+        },
+        "unresolved": {
+          "applicable": false,
+          "completed": 0,
+          "compliant": null,
+          "limit": 20,
+          "rate": null,
+          "scheduled": 0
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "collected": 8,
+      "completed": 8,
+      "profile": "all",
+      "quality": {
+        "denominator": 8,
+        "passes": 7,
+        "rate": 0.875
+      },
+      "scheduled": 8,
+      "target": {
+        "denominator": 8,
+        "passes": 7,
+        "rate": 0.875
+      },
+      "usage": {
+        "cached_input_tokens": 21888,
+        "complete_records": 8,
+        "input_tokens": 96869,
+        "output_tokens": 1348,
+        "records": 8
+      },
+      "word_caps": {
+        "cap": {
+          "applicable": true,
+          "completed": 1,
+          "compliant": 1,
+          "limit": 12,
+          "rate": 1.0,
+          "scheduled": 1
+        },
+        "unresolved": {
+          "applicable": true,
+          "completed": 1,
+          "compliant": 1,
+          "limit": 20,
+          "rate": 1.0,
+          "scheduled": 1
+        }
+      }
+    },
+    {
+      "arm": "C",
+      "collected": 8,
+      "completed": 8,
+      "profile": "all",
+      "quality": {
+        "denominator": 8,
+        "passes": 6,
+        "rate": 0.75
+      },
+      "scheduled": 8,
+      "target": {
+        "denominator": 8,
+        "passes": 6,
+        "rate": 0.75
+      },
+      "usage": {
+        "cached_input_tokens": 36480,
+        "complete_records": 8,
+        "input_tokens": 96060,
+        "output_tokens": 1375,
+        "records": 8
+      },
+      "word_caps": {
+        "cap": {
+          "applicable": true,
+          "completed": 1,
+          "compliant": 0,
+          "limit": 12,
+          "rate": 0.0,
+          "scheduled": 1
+        },
+        "unresolved": {
+          "applicable": true,
+          "completed": 1,
+          "compliant": 1,
+          "limit": 20,
+          "rate": 1.0,
+          "scheduled": 1
+        }
+      }
+    },
+    {
+      "arm": "D",
+      "collected": 8,
+      "completed": 8,
+      "profile": "all",
+      "quality": {
+        "denominator": 8,
+        "passes": 6,
+        "rate": 0.75
+      },
+      "scheduled": 8,
+      "target": {
+        "denominator": 8,
+        "passes": 6,
+        "rate": 0.75
+      },
+      "usage": {
+        "cached_input_tokens": 14592,
+        "complete_records": 8,
+        "input_tokens": 94937,
+        "output_tokens": 2193,
+        "records": 8
+      },
+      "word_caps": {
+        "cap": {
+          "applicable": true,
+          "completed": 1,
+          "compliant": 0,
+          "limit": 12,
+          "rate": 0.0,
+          "scheduled": 1
+        },
+        "unresolved": {
+          "applicable": true,
+          "completed": 1,
+          "compliant": 1,
+          "limit": 20,
+          "rate": 1.0,
+          "scheduled": 1
+        }
+      }
+    },
+    {
+      "arm": "D0",
+      "collected": 8,
+      "completed": 8,
+      "profile": "all",
+      "quality": {
+        "denominator": 8,
+        "passes": 4,
+        "rate": 0.5
+      },
+      "scheduled": 8,
+      "target": {
+        "denominator": 8,
+        "passes": 4,
+        "rate": 0.5
+      },
+      "usage": {
+        "cached_input_tokens": 21888,
+        "complete_records": 8,
+        "input_tokens": 95742,
+        "output_tokens": 1472,
+        "records": 8
+      },
+      "word_caps": {
+        "cap": {
+          "applicable": true,
+          "completed": 1,
+          "compliant": 0,
+          "limit": 12,
+          "rate": 0.0,
+          "scheduled": 1
+        },
+        "unresolved": {
+          "applicable": true,
+          "completed": 1,
+          "compliant": 0,
+          "limit": 20,
+          "rate": 0.0,
+          "scheduled": 1
+        }
+      }
+    },
+    {
+      "arm": "E",
+      "collected": 8,
+      "completed": 8,
+      "profile": "all",
+      "quality": {
+        "denominator": 8,
+        "passes": 7,
+        "rate": 0.875
+      },
+      "scheduled": 8,
+      "target": {
+        "denominator": 8,
+        "passes": 7,
+        "rate": 0.875
+      },
+      "usage": {
+        "cached_input_tokens": 14592,
+        "complete_records": 8,
+        "input_tokens": 95805,
+        "output_tokens": 1338,
+        "records": 8
+      },
+      "word_caps": {
+        "cap": {
+          "applicable": true,
+          "completed": 1,
+          "compliant": 1,
+          "limit": 12,
+          "rate": 1.0,
+          "scheduled": 1
+        },
+        "unresolved": {
+          "applicable": true,
+          "completed": 1,
+          "compliant": 1,
+          "limit": 20,
+          "rate": 1.0,
+          "scheduled": 1
+        }
+      }
+    }
+  ],
+  "by_profile_arm": [
+    {
+      "arm": "A",
+      "collected": 8,
+      "completed": 8,
+      "profile": "profile-1 (unfilled)",
+      "quality": {
+        "denominator": 8,
+        "passes": 8,
+        "rate": 1.0
+      },
+      "scheduled": 8,
+      "target": {
+        "denominator": 8,
+        "passes": 3,
+        "rate": 0.375
+      },
+      "usage": {
+        "cached_input_tokens": 21888,
+        "complete_records": 8,
+        "input_tokens": 94610,
+        "output_tokens": 1234,
+        "records": 8
+      },
+      "word_caps": {
+        "cap": {
+          "applicable": false,
+          "completed": 0,
+          "compliant": null,
+          "limit": 12,
+          "rate": null,
+          "scheduled": 0
+        },
+        "unresolved": {
+          "applicable": false,
+          "completed": 0,
+          "compliant": null,
+          "limit": 20,
+          "rate": null,
+          "scheduled": 0
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "collected": 8,
+      "completed": 8,
+      "profile": "profile-1 (unfilled)",
+      "quality": {
+        "denominator": 8,
+        "passes": 7,
+        "rate": 0.875
+      },
+      "scheduled": 8,
+      "target": {
+        "denominator": 8,
+        "passes": 7,
+        "rate": 0.875
+      },
+      "usage": {
+        "cached_input_tokens": 21888,
+        "complete_records": 8,
+        "input_tokens": 96869,
+        "output_tokens": 1348,
+        "records": 8
+      },
+      "word_caps": {
+        "cap": {
+          "applicable": true,
+          "completed": 1,
+          "compliant": 1,
+          "limit": 12,
+          "rate": 1.0,
+          "scheduled": 1
+        },
+        "unresolved": {
+          "applicable": true,
+          "completed": 1,
+          "compliant": 1,
+          "limit": 20,
+          "rate": 1.0,
+          "scheduled": 1
+        }
+      }
+    },
+    {
+      "arm": "C",
+      "collected": 8,
+      "completed": 8,
+      "profile": "profile-1 (unfilled)",
+      "quality": {
+        "denominator": 8,
+        "passes": 6,
+        "rate": 0.75
+      },
+      "scheduled": 8,
+      "target": {
+        "denominator": 8,
+        "passes": 6,
+        "rate": 0.75
+      },
+      "usage": {
+        "cached_input_tokens": 36480,
+        "complete_records": 8,
+        "input_tokens": 96060,
+        "output_tokens": 1375,
+        "records": 8
+      },
+      "word_caps": {
+        "cap": {
+          "applicable": true,
+          "completed": 1,
+          "compliant": 0,
+          "limit": 12,
+          "rate": 0.0,
+          "scheduled": 1
+        },
+        "unresolved": {
+          "applicable": true,
+          "completed": 1,
+          "compliant": 1,
+          "limit": 20,
+          "rate": 1.0,
+          "scheduled": 1
+        }
+      }
+    },
+    {
+      "arm": "D",
+      "collected": 8,
+      "completed": 8,
+      "profile": "profile-1 (unfilled)",
+      "quality": {
+        "denominator": 8,
+        "passes": 6,
+        "rate": 0.75
+      },
+      "scheduled": 8,
+      "target": {
+        "denominator": 8,
+        "passes": 6,
+        "rate": 0.75
+      },
+      "usage": {
+        "cached_input_tokens": 14592,
+        "complete_records": 8,
+        "input_tokens": 94937,
+        "output_tokens": 2193,
+        "records": 8
+      },
+      "word_caps": {
+        "cap": {
+          "applicable": true,
+          "completed": 1,
+          "compliant": 0,
+          "limit": 12,
+          "rate": 0.0,
+          "scheduled": 1
+        },
+        "unresolved": {
+          "applicable": true,
+          "completed": 1,
+          "compliant": 1,
+          "limit": 20,
+          "rate": 1.0,
+          "scheduled": 1
+        }
+      }
+    },
+    {
+      "arm": "D0",
+      "collected": 8,
+      "completed": 8,
+      "profile": "profile-1 (unfilled)",
+      "quality": {
+        "denominator": 8,
+        "passes": 4,
+        "rate": 0.5
+      },
+      "scheduled": 8,
+      "target": {
+        "denominator": 8,
+        "passes": 4,
+        "rate": 0.5
+      },
+      "usage": {
+        "cached_input_tokens": 21888,
+        "complete_records": 8,
+        "input_tokens": 95742,
+        "output_tokens": 1472,
+        "records": 8
+      },
+      "word_caps": {
+        "cap": {
+          "applicable": true,
+          "completed": 1,
+          "compliant": 0,
+          "limit": 12,
+          "rate": 0.0,
+          "scheduled": 1
+        },
+        "unresolved": {
+          "applicable": true,
+          "completed": 1,
+          "compliant": 0,
+          "limit": 20,
+          "rate": 0.0,
+          "scheduled": 1
+        }
+      }
+    },
+    {
+      "arm": "E",
+      "collected": 8,
+      "completed": 8,
+      "profile": "profile-1 (unfilled)",
+      "quality": {
+        "denominator": 8,
+        "passes": 7,
+        "rate": 0.875
+      },
+      "scheduled": 8,
+      "target": {
+        "denominator": 8,
+        "passes": 7,
+        "rate": 0.875
+      },
+      "usage": {
+        "cached_input_tokens": 14592,
+        "complete_records": 8,
+        "input_tokens": 95805,
+        "output_tokens": 1338,
+        "records": 8
+      },
+      "word_caps": {
+        "cap": {
+          "applicable": true,
+          "completed": 1,
+          "compliant": 1,
+          "limit": 12,
+          "rate": 1.0,
+          "scheduled": 1
+        },
+        "unresolved": {
+          "applicable": true,
+          "completed": 1,
+          "compliant": 1,
+          "limit": 20,
+          "rate": 1.0,
+          "scheduled": 1
+        }
+      }
+    }
+  ],
+  "collected": 48,
+  "completed": 48,
+  "reviewed": 48,
+  "scheduled": 48,
+  "snapshot_assignments": 96,
+  "source_reversal_pair_both": [
+    {
+      "arm": "A",
+      "both_target": 0,
+      "completed_pairs": 1,
+      "rate_over_scheduled_pairs": 0.0,
+      "scheduled_pairs": 1
+    },
+    {
+      "arm": "B",
+      "both_target": 1,
+      "completed_pairs": 1,
+      "rate_over_scheduled_pairs": 1.0,
+      "scheduled_pairs": 1
+    },
+    {
+      "arm": "C",
+      "both_target": 1,
+      "completed_pairs": 1,
+      "rate_over_scheduled_pairs": 1.0,
+      "scheduled_pairs": 1
+    },
+    {
+      "arm": "D",
+      "both_target": 0,
+      "completed_pairs": 1,
+      "rate_over_scheduled_pairs": 0.0,
+      "scheduled_pairs": 1
+    },
+    {
+      "arm": "D0",
+      "both_target": 1,
+      "completed_pairs": 1,
+      "rate_over_scheduled_pairs": 1.0,
+      "scheduled_pairs": 1
+    },
+    {
+      "arm": "E",
+      "both_target": 1,
+      "completed_pairs": 1,
+      "rate_over_scheduled_pairs": 1.0,
+      "scheduled_pairs": 1
+    }
+  ],
+  "status": "final"
+}

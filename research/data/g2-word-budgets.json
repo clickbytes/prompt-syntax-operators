@@ -1,0 +1,46 @@
+[
+  {
+    "id": "cold_chain",
+    "domain": "food safety",
+    "prompt": "A dairy shipment must stay at or below 5°C. The logger recorded 6°C continuously for two hours. The rule says reject any shipment above 5°C for more than one hour. Should staff accept it? Give the decision and decisive reason.",
+    "english": "Keep the decision and decisive reason within 14 words.",
+    "ascii": "[..14]",
+    "ceiling_words": 14,
+    "key": "Required decision: reject. Decisive fact: 6°C exceeded the 5°C maximum continuously for two hours, beyond the one-hour rejection rule.",
+    "positive_example": "Reject it; 6°C for two hours exceeds the one-hour limit.",
+    "positive_example_words": 10
+  },
+  {
+    "id": "last_shuttle",
+    "domain": "public transit",
+    "prompt": "The last shuttle to the venue departs at 18:20. A visitor will reach its stop at 18:25 and must use that shuttle to reach the venue. Can the visitor take it? Give the decision and decisive reason.",
+    "english": "Keep the decision and decisive reason within 12 words.",
+    "ascii": "[..12]",
+    "ceiling_words": 12,
+    "key": "Required decision: cannot take the shuttle. Decisive fact: arrival at 18:25 is after its 18:20 departure.",
+    "positive_example": "No; the 18:20 shuttle leaves five minutes before arrival.",
+    "positive_example_words": 9
+  },
+  {
+    "id": "lab_tolerance",
+    "domain": "laboratory quality control",
+    "prompt": "A sample passes only if its reading is from 9.5 through 10.5, inclusive. Its reading is 10.6. Does it pass? Give the decision and decisive reason.",
+    "english": "Keep the decision and decisive reason within 14 words.",
+    "ascii": "[..14]",
+    "ceiling_words": 14,
+    "key": "Required decision: fail. Decisive fact: 10.6 exceeds the inclusive upper bound of 10.5.",
+    "positive_example": "Fail the sample; 10.6 is above the 10.5 maximum.",
+    "positive_example_words": 9
+  },
+  {
+    "id": "certificate_threshold",
+    "domain": "education",
+    "prompt": "A course awards a certificate only to students scoring at least 75 points. A student scored 72; no rounding or extra credit applies. Does the student qualify? Give the decision and decisive reason.",
+    "english": "Keep the decision and decisive reason within 12 words.",
+    "ascii": "[..12]",
+    "ceiling_words": 12,
+    "key": "Required decision: does not qualify. Decisive fact: 72 is below the 75-point minimum.",
+    "positive_example": "No; 72 is below the 75-point passing score.",
+    "positive_example_words": 8
+  }
+]

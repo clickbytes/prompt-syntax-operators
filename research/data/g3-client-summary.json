@@ -1,0 +1,44 @@
+[
+  {
+    "spelling": "english",
+    "placement": "instruction",
+    "scheduled": 8,
+    "correct": 8,
+    "format_errors": 0,
+    "rank_swaps_passed": 4,
+    "rank_swaps": 4,
+    "errors": []
+  },
+  {
+    "spelling": "english",
+    "placement": "inline",
+    "scheduled": 8,
+    "correct": 8,
+    "format_errors": 0,
+    "rank_swaps_passed": 4,
+    "rank_swaps": 4,
+    "errors": []
+  },
+  {
+    "spelling": "ascii",
+    "placement": "instruction",
+    "scheduled": 8,
+    "correct": 7,
+    "format_errors": 0,
+    "rank_swaps_passed": 3,
+    "rank_swaps": 4,
+    "errors": [
+      "g3-ccdc0b7b67f88d45"
+    ]
+  },
+  {
+    "spelling": "ascii",
+    "placement": "inline",
+    "scheduled": 8,
+    "correct": 8,
+    "format_errors": 0,
+    "rank_swaps_passed": 4,
+    "rank_swaps": 4,
+    "errors": []
+  }
+]

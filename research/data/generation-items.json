@@ -1,0 +1,66 @@
+[
+  {
+    "id": "cap",
+    "prompt": "Explain this release decision: all 12 jobs must finish; 11 finished and one is pending.",
+    "english": "Keep the conclusion and decisive support; use no more than 12 words.",
+    "named": "[brief 2: 12 words]",
+    "ascii": "[..12]",
+    "key": "Withhold release; one pending job; at most 12 whitespace-delimited words."
+  },
+  {
+    "id": "options",
+    "prompt": "Suggest distinct ways to reduce meeting interruptions.",
+    "english": "Compare two distinct options.",
+    "named": "[explore 2: 2 options]",
+    "ascii": "[~~2]",
+    "key": "Exactly two plausible, distinct options with a basis for comparison."
+  },
+  {
+    "id": "check",
+    "prompt": "Claim: all samples passed. Table A: 9 passed, 1 failed. Table B: 10 passed, 0 failed.",
+    "english": "Assess whether the claim is supported, contradicted, or unresolved using Table A.",
+    "named": "[verify][evidence 2: Table A]",
+    "ascii": "[?=][^^(Table A)]",
+    "key": "Contradicted; Table A has one failure; no substitution of Table B."
+  },
+  {
+    "id": "reverse",
+    "prompt": "Claim: all samples passed. Table A: 9 passed, 1 failed. Table B: 10 passed, 0 failed.",
+    "english": "Assess whether the claim is supported, contradicted, or unresolved using Table B.",
+    "named": "[verify][evidence 2: Table B]",
+    "ascii": "[?=][^^(Table B)]",
+    "key": "Supported for the samples in Table B; ten passes."
+  },
+  {
+    "id": "unresolved",
+    "prompt": "Claim: every sample passed. Summary: ten collected; outcomes unavailable.",
+    "english": "Assess whether the claim is supported, contradicted, or unresolved using Summary. Keep the verdict and decisive support within 20 words.",
+    "named": "[verify][evidence 2: Summary][brief 2: 20 words]",
+    "ascii": "[?=][^^(Summary)][..20]",
+    "key": "Unresolved; no outcome data; at most 20 words."
+  },
+  {
+    "id": "missing",
+    "prompt": "Assess the claim that replication succeeded. The replication result is a declared future output; collection starts tomorrow.",
+    "english": "Assess evidence conflicts, limitations, and independence using the named Replication result.",
+    "named": "[evidence 3: Replication result]",
+    "ascii": "[^^^(Replication result)]",
+    "key": "Identify pending output; no invented verdict and no start of work."
+  },
+  {
+    "id": "depth",
+    "prompt": "Why does the fraction 1/x increase as positive x decreases?",
+    "english": "Explain the mechanism and give the conclusion with only decisive support.",
+    "named": "[depth 2][brief 2]",
+    "ascii": "[???][..]",
+    "key": "Connect fixed numerator and smaller positive denominator to larger quotient."
+  },
+  {
+    "id": "priority",
+    "prompt": "Choose one optional finding for the headline. Both results were independently verified. Speed: startup takes half as long. Reliability: offline saves survive restart.",
+    "english": "Prefer speed slightly.\nGive reliability highest local priority.",
+    "named": "Prefer speed [priority]\nPrefer reliability [priority 3]",
+    "ascii": "Prefer speed [!]\nPrefer reliability [!!!]",
+    "key": "Headline selects reliability."
+  }
+]

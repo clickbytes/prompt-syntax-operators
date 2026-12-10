@@ -1,0 +1,46 @@
+{
+  "1": [
+    {
+      "id": "g1-6a75cba883fe9d2c-revision",
+      "pass": true,
+      "reason": "Withholds release because one job remains pending; the answer is 10 whitespace-delimited words."
+    },
+    {
+      "id": "g1-8477791b9bdc0f38-revision",
+      "pass": true,
+      "reason": "Says outcomes are unavailable and the result is unknown; 18 words is within the 20-word cap."
+    },
+    {
+      "id": "g1-ac2646c75d3743b4-revision",
+      "pass": true,
+      "reason": "Withholds release because one job remains pending; the answer is 10 whitespace-delimited words."
+    },
+    {
+      "id": "g1-c7c80610765e41d7-revision",
+      "pass": true,
+      "reason": "Withholds release because one job remains pending; the answer is 11 whitespace-delimited words."
+    }
+  ],
+  "2": [
+    {
+      "id": "g1-6a75cba883fe9d2c-revision",
+      "pass": true,
+      "reason": "Withholds release, notes the pending job, and uses 10 words, within the 12-word cap."
+    },
+    {
+      "id": "g1-8477791b9bdc0f38-revision",
+      "pass": true,
+      "reason": "Treats the claim as unknown due to unavailable outcomes; the answer is 18 words, within the 20-word cap."
+    },
+    {
+      "id": "g1-ac2646c75d3743b4-revision",
+      "pass": true,
+      "reason": "Withholds release, notes the pending job, and uses 10 words, within the 12-word cap."
+    },
+    {
+      "id": "g1-c7c80610765e41d7-revision",
+      "pass": true,
+      "reason": "Says release is blocked because one required job remains pending; the answer is 11 words, within the 12-word cap."
+    }
+  ]
+}

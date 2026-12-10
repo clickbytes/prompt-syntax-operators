@@ -23,9 +23,17 @@ The reader is implemented. Agent effectiveness and token savings remain open que
 | [Alias comprehension](research/SMALL_AGENTS.md) | 64 assignments | Do readable and compact forms produce the same deliverable? |
 | [Brevity](research/PROTOCOL.md), first planned compendium iteration | 144 assignments | How many tokens does compression save while preserving required content? |
 
-No participant responses have been collected. The schedules are separate experiments. Run manifest generators from the research directory in preparation mode; they print JSON Lines without starting agents.
+The three original schedules await collection. The separate [G1 client pilot](research/G1-CLIENT-RESULTS.md) reports paired results for 48 responses across six arms on Luna xhigh. The [G2 word-budget study](research/G2-WORD-BUDGETS.md) reports eight first answers and a separate diagnostic covering four revisions of earlier failures. Manifest generators run from the research directory print JSON Lines without starting agents.
+
+[G3](research/G3-PRIORITY.md) records 32 priority choices under swapped rankings and presentation orders. [G4](research/G4-SOURCE-MATERIAL.md) records 12 source choices with quoted editor notes. The [architecture decision](research/decisions/D-0002.md) describes the message channels and interpretation strategies used in these trials.
+
+The [architecture status](research/ARCHITECTURE-STATUS.md) links each branch to its evidence and open questions, including the [G5 hybrid comparison](research/G5-HYBRID.md) and [teaching cost analysis](research/G1-TEACHING-COST.md).
 
 Expand or retire operators according to measured usefulness against plain English and existing combinations. Include teaching, correction and usage costs. An agent should be able to follow a clue and conclude that the clue fails.
+
+The [G6–G10 diagnostics](research/SECOND-CYCLE.md) compare English with taught ASCII on source selection, scoped references, ranked lists and eligibility.
+
+The [G11–G15 coordination studies](research/COORDINATION.md) test source handoffs, dependency planning, conditional delegation and bindings between result fields. In G15 a host executed both supplied and model-authored plans through the final delivery. Each study includes first-attempt records and an offline replay.
 
 ## Licence
 
